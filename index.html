@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOREMON TOOLS - Professional E-commerce Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e88e5;
+            --secondary: #0d47a1;
+            --accent: #ff9800;
+            --light: #f5f7fa;
+            --dark: #263238;
+            --gray: #78909c;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Logo Animation */
+        #logo-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e88e5, #0d47a1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+
+        .logo-container {
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-img {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-img:after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            border: 8px solid white;
+        }
+
+        .pocket {
+            position: absolute;
+            width: 50px;
+            height: 40px;
+            background-color: white;
+            border: 3px solid var(--primary);
+            border-radius: 10px;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo-small {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-small-img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .pocket-small {
+            position: absolute;
+            width: 20px;
+            height: 16px;
+            background-color: white;
+            border: 2px solid var(--secondary);
+            border-radius: 5px;
+            bottom: 5px;
+            right: 5px;
+        }
+
+        .logo-small-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .contact-header {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .contact-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: #e68900;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 136, 229, 0.9), rgba(13, 71, 161, 0.9)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 20px 100px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-img {
+            height: 160px;
+            background-color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3.5rem;
+        }
+
+        .category-content {
+            padding: 20px;
+        }
+
+        .category-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .category-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Tools Section */
+        .tools {
+            padding: 80px 20px;
+            background-color: var(--light);
+        }
+
+        .tools-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .tool-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .tool-img {
+            height: 180px;
+            background-color: #e3f2fd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .tool-content {
+            padding: 20px;
+        }
+
+        .tool-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .tool-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .tool-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .tool-tag {
+            background-color: #e3f2fd;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tool-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .tool-button:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: -8px;
+            left: 0;
+        }
+
+        .footer-column p {
+            color: #b0bec5;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b0bec5;
+        }
+
+        .contact-info i {
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #37474f;
+            color: #78909c;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .logo-text {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Logo Animation -->
+    <div id="logo-animation">
+        <div class="logo-container">
+            <div class="logo-img">
+                <div class="pocket"></div>
+            </div>
+            <h1 class="logo-text">DOREMON TOOLS</h1>
+            <p class="logo-tagline">Professional E-commerce Tools for the Future</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-small">
+                <div class="logo-small-img">
+                    <div class="pocket-small"></div>
+                </div>
+                <div class="logo-small-text">DOREMON TOOLS</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="contact-header">
+                <a href="#contact" class="contact-btn">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Futuristic Tools for Modern E-commerce</h1>
+            <p>Discover 20+ categories of professional tools to boost your online business. From AI-powered solutions to free video creators, we have everything you need to succeed.</p>
+            <a href="#categories" class="cta-button">Explore Tools</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">Tool Categories</h2>
+        <div class="categories-grid">
+            <!-- Category items will be generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools" id="tools">
+        <div class="tools-container">
+            <h2 class="section-title">Featured Tools</h2>
+            <div class="tools-grid">
+                <!-- Tool items will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>DOREMON TOOLS</h3>
+                <p>Providing futuristic, professional tools for e-commerce businesses. Inspired by innovation and designed for success.</p>
+                <p>Our tools are designed to simplify complex tasks and boost productivity for online businesses of all sizes.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="contact-info">
+                    <li><a href="#home" style="color: #b0bec5; text-decoration: none;">Home</a></li>
+                    <li><a href="#categories" style="color: #b0bec5; text-decoration: none;">Categories</a></li>
+                    <li><a href="#tools" style="color: #b0bec5; text-decoration: none;">Tools</a></li>
+                    <li><a href="#about" style="color: #b0bec5; text-decoration: none;">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-envelope"></i> maxalbertofficial@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (782) 831-5342</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Worldwide Online Service</li>
+                    <li><i class="fas fa-clock"></i> 24/7 Support Available</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 DOREMON TOOLS. All rights reserved. | Designed for Professional E-commerce Solutions</p>
+        </div>
+    </footer>
+
+    <script>
+        // Logo Animation
+        window.addEventListener('load', function() {
+            const logoAnimation = document.getElementById('logo-animation');
+            
+            // Show animation for 3 seconds
+            setTimeout(() => {
+                logoAnimation.style.opacity = '0';
+                logoAnimation.style.visibility = 'hidden';
+            }, 3000);
+        });
+
+        // Categories Data
+        const categories = [
+            { name: "AI Tools", icon: "🤖", desc: "Artificial Intelligence tools for automation and analysis" },
+            { name: "Video Creator", icon: "🎬", desc: "Free video creation and editing tools" },
+            { name: "SEO Optimization", icon: "🔍", desc: "Tools to improve search engine rankings" },
+            { name: "Social Media", icon: "📱", desc: "Social media management and scheduling" },
+            { name: "Email Marketing", icon: "✉️", desc: "Email campaign creation and automation" },
+            { name: "Graphic Design", icon: "🎨", desc: "Design tools for logos, banners, and graphics" },
+            { name: "E-commerce Analytics", icon: "📊", desc: "Analytics and insights for online stores" },
+            { name: "Payment Solutions", icon: "💳", desc: "Secure payment processing tools" },
+            { name: "Inventory Management", icon: "📦", desc: "Tools to manage stock and orders" },
+            { name: "Customer Support", icon: "🤝", desc: "Live chat and customer service tools" },
+            { name: "Content Writing", icon: "✏️", desc: "AI-powered content creation assistants" },
+            { name: "Website Builders", icon: "🛠️", desc: "Drag-and-drop website creation tools" },
+            { name: "Data Analytics", icon: "📈", desc: "Business intelligence and data visualization" },
+            { name: "Marketing Automation", icon: "⚙️", desc: "Automate marketing campaigns and workflows" },
+            { name: "Project Management", icon: "📋", desc: "Tools to organize tasks and teams" },
+            { name: "Security Tools", icon: "🔒", desc: "Security and privacy protection solutions" },
+            { name: "Cloud Storage", icon: "☁️", desc: "Secure cloud storage and file sharing" },
+            { name: "E-commerce Platforms", icon: "🛒", desc: "Online store creation and management" },
+            { name: "Conversion Optimization", icon: "📈", desc: "Tools to increase sales conversion rates" },
+            { name: "Mobile App Tools", icon: "📲", desc: "Tools for mobile app development and management" },
+            { name: "Voice Search Optimization", icon: "🎤", desc: "Optimize for voice search and assistants" },
+            { name: "AR/VR Tools", icon: "👓", desc: "Augmented and Virtual Reality solutions" }
+        ];
+
+        // Tools Data
+        const tools = [
+            { name: "Free Video Creator Pro", icon: "🎥", desc: "Create stunning videos for your business with our free editor", tags: ["Free", "Video", "Editor"] },
+            { name: "AI Content Generator", icon: "🧠", desc: "Generate high-quality content in seconds with AI", tags: ["AI", "Free Plan", "Writing"] },
+            { name: "Anywhere Door Analytics", icon: "🚪", desc: "Instantly analyze website traffic from any source", tags: ["Analytics", "Real-time"] },
+            { name: "Bamboo Copter SEO", icon: "🚁", desc: "Fly to the top of search rankings with our SEO tool", tags: ["SEO", "Optimization"] },
+            { name: "Take-copter PDF Master", icon: "📄", desc: "Generate and edit PDFs effortlessly", tags: ["PDF", "Document", "Free"] },
+            { name: "Dorayaki Translator", icon: "🍡", desc: "Translate text instantly in 50+ languages", tags: ["Translation", "Multilingual"] },
+            { name: "Time Machine Backup", icon: "⏰", desc: "Automated backup and recovery solutions", tags: ["Backup", "Security"] },
+            { name: "Memory Bread CRM", icon: "🍞", desc: "Customer relationship management made simple", tags: ["CRM", "Management"] },
+            { name: "Small Light Web Optimizer", icon: "💡", desc: "Optimize website speed and performance", tags: ["Performance", "Optimization"] },
+            { name: "Copying Toast Notifier", icon: "📋", desc: "Notification and alert system for websites", tags: ["Notifications", "Alerts"] }
+        ];
+
+        // Generate Categories
+        const categoriesGrid = document.querySelector('.categories-grid');
+        categories.forEach(category => {
+            const categoryCard = document.createElement('div');
+            categoryCard.className = 'category-card';
+            categoryCard.innerHTML = `
+                <div class="category-img">
+                    <span>${category.icon}</span>
+                </div>
+                <div class="category-content">
+                    <h3>${category.name}</h3>
+                    <p>${category.desc}</p>
+                </div>
+            `;
+            categoriesGrid.appendChild(categoryCard);
+        });
+
+        // Generate Tools
+        const toolsGrid = document.querySelector('.tools-grid');
+        tools.forEach(tool => {
+            const toolCard = document.createElement('div');
+            toolCard.className = 'tool-card';
+            toolCard.innerHTML = `
+                <div class="tool-img">
+                    <span>${tool.icon}</span>
+                </div>
+                <div class="tool-content">
+                    <h3>${tool.name}</h3>
+                    <p>${tool.desc}</p>
+                    <div class="tool-tags">
+                        ${tool.tags.map(tag => `<span class="tool-tag">${tag}</span>`).join('')}
+                    </div>
+                    <a href="#" class="tool-button">Try Now</a>
+                </div>
+            `;
+            toolsGrid.appendChild(toolCard);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
